@@ -19,7 +19,14 @@
 :root{--blue:#2F94C0;--deep:#1F7FAA;--ink:#0E2A3A;--yellow:#F4D029;--paper:#F6FAFC}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px;border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.newsform{display:grid;gap:.5rem}
+.newsform input[type=email]{width:100%;padding:.7rem .85rem;border:1.5px solid #B9D9EA;border-radius:12px;font:inherit;color:var(--ink);background:#fff}
+.newsform input[type=email]:focus{outline:3px solid var(--yellow);outline-offset:1px;border-color:var(--deep)}
+.newsform button{border:0;cursor:pointer;font:inherit;font-weight:800}
+.newsform .hp{position:absolute;left:-5000px}
+.newsnote{font-size:.85rem;color:#40657A;margin:.55rem 0 0;line-height:1.4}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.side .tile,.side .row{transition:none}}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 h1,h2,h3,.bebas{font-family:'Bebas Neue',Inter,sans-serif;letter-spacing:.02em;line-height:1.02;margin:0}
@@ -84,6 +91,8 @@ h1,h2,h3,.bebas{font-family:'Bebas Neue',Inter,sans-serif;letter-spacing:.02em;l
 .card{background:var(--paper);border-radius:16px;padding:1.4rem;text-decoration:none;color:var(--ink);box-shadow:0 8px 24px #0e2a3a10;display:flex;flex-direction:column}
 .card p{line-height:1.5;margin:.6rem 0 1rem}
 .card .btn,.card>b{margin-top:auto;align-self:flex-start}
+.card .newsform{margin-top:auto}
+.card .newsform .btn{align-self:stretch;text-align:center}
 .card h3{font-size:1.7rem;color:var(--deep)}
 .card b{color:var(--deep)}
 .card .btn{padding:.6rem 1.1rem}
@@ -169,9 +178,13 @@ src="https://calendar.google.com/calendar/embed?src=dffdcadceb65a8248bf32960ee8d
 </div>
 <div class="divider"></div>
 <p class="label">Stay in the loop</p>
-<div class="rows">
-<a class="row" href="https://sacbb.us12.list-manage.com/subscribe?u=29e37ced4d43306c2affa55ca&amp;id=66c1bf5ea8" target="_blank" rel="noopener"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a2 2 0 0 1-2.06 0L2 7"/></svg></span>Newsletter signup<span class="chev">&rarr;</span></a>
-</div>
+<form class="newsform" action="https://sacbb.us12.list-manage.com/subscribe/post?u=29e37ced4d43306c2affa55ca&amp;id=66c1bf5ea8&amp;f_id=0059c2e1f0" method="post" target="_blank">
+<label class="sr-only" for="news-email-side">Email address</label>
+<input id="news-email-side" type="email" name="EMAIL" placeholder="Email address" autocomplete="email" required />
+<div class="hp" aria-hidden="true"><input type="text" name="b_29e37ced4d43306c2affa55ca_66c1bf5ea8" tabindex="-1" value="" autocomplete="off" /></div>
+<button class="btn wide" type="submit" name="subscribe">Subscribe</button>
+</form>
+<p class="newsnote">Club news by email, one or two a month. No spam.</p>
 </div>
 <div class="panel" id="swag">
 <p class="label">Club swag</p>
@@ -194,7 +207,7 @@ src="https://calendar.google.com/calendar/embed?src=dffdcadceb65a8248bf32960ee8d
 <h2>Get Involved</h2>
 <div class="joinrow">
 <a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLSdSZgpbkPZAqzH9MhtCI-MGHGz9I9l1Y4DGIWnEmdS_9ohCWw/viewform" target="_blank" rel="noopener"><h3>Membership</h3><p>Apply to join — first-time builders to MOC creators welcome.</p><b class="btn">Apply →</b></a>
-<div class="card"><h3>Newsletter</h3><p>Club news, event reminders, build highlights.</p><a class="btn" href="https://sacbb.us12.list-manage.com/subscribe?u=29e37ced4d43306c2affa55ca&amp;id=66c1bf5ea8" target="_blank" rel="noopener">Subscribe &rarr;</a><a class="sub" href="https://us12.campaign-archive.com/home/?u=29e37ced4d43306c2affa55ca&amp;id=66c1bf5ea8" target="_blank" rel="noopener">View past issues &rarr;</a></div>
+<div class="card"><h3>Newsletter</h3><p>Club news, event reminders, build highlights &mdash; one or two emails a month.</p><form class="newsform" action="https://sacbb.us12.list-manage.com/subscribe/post?u=29e37ced4d43306c2affa55ca&amp;id=66c1bf5ea8&amp;f_id=0059c2e1f0" method="post" target="_blank"><label class="sr-only" for="news-email-card">Email address</label><input id="news-email-card" type="email" name="EMAIL" placeholder="Email address" autocomplete="email" required /><div class="hp" aria-hidden="true"><input type="text" name="b_29e37ced4d43306c2affa55ca_66c1bf5ea8" tabindex="-1" value="" autocomplete="off" /></div><button class="btn" type="submit" name="subscribe">Subscribe</button></form><a class="sub" href="https://us12.campaign-archive.com/home/?u=29e37ced4d43306c2affa55ca&amp;id=66c1bf5ea8" target="_blank" rel="noopener">View past issues &rarr;</a></div>
 <a class="card" href="https://drive.google.com/file/d/1EZVvVbn419-aH-NBT1vldkrhHk2D6Z4_/view?usp=drive_link" target="_blank" rel="noopener"><h3>Bylaws</h3><p>How we operate, vote, and treat each other.</p><b>Read →</b></a>
 </div>
 </div></section>
