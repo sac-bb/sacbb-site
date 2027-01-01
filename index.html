@@ -122,10 +122,24 @@ footer a{color:#fff}
 #posts .post:nth-child(n+4){display:none}
 .panel.connect{order:4}
 #swag{order:5}
+.panel.recognized{order:6}
 .joinrow{grid-template-columns:1fr}
 .sec{padding:1.8rem 0}
 .sec .cal{height:420px}
 }
+.subtitle{color:#EAF6FC;font-weight:600;margin-top:.2rem}
+.info-links{display:flex;gap:1.6rem;margin-top:1.1rem}
+.info-links button{background:none;border:0;border-bottom:3px solid transparent;padding:.15rem 0;font:inherit;font-weight:800;color:var(--deep);cursor:pointer}
+.info-links button::after{content:" +";color:var(--blue)}
+.info-links button[aria-expanded="true"]{border-bottom-color:var(--blue)}
+.info-links button[aria-expanded="true"]::after{content:" \2013"}
+.info-panel{background:#fff;border:1px solid #DCEBF2;border-radius:14px;padding:1rem 1.1rem;margin-top:.6rem;box-shadow:0 8px 24px #0e2a3a0d}
+.info-panel p{margin:.4rem 0}
+.faq h4{margin:1rem 0 .25rem;color:var(--deep)}
+.panel.recognized{text-align:center}
+.panel.recognized img{width:150px;height:auto;border-radius:10px;display:block;margin:.2rem auto .6rem}
+.panel.recognized p{margin:0;font-size:.92rem}
+@media(max-width:640px){.subtitle{font-size:.92rem}}
 </style>
 </head>
 <body>
@@ -134,6 +148,7 @@ footer a{color:#fff}
 <img src="logo.png" alt="Sacramento Brick Builders logo" width="512" height="454" />
 <div>
 <h1>Sacramento Brick Builders</h1>
+<p class="subtitle">Recognized LEGO&reg; Fan Community &middot; All ages welcome</p>
 </div>
 <nav>
 <a href="#join">Join</a>
@@ -147,12 +162,28 @@ footer a{color:#fff}
 
 <main>
 <div class="wrap">
-<details class="aboutus">
-<summary><span>About us <span class="aboutus-sub">&mdash; Sacramento's LEGO&reg; User Group (LUG)</span></span></summary>
+<div class="info-links">
+<button type="button" data-panel="about-panel" aria-expanded="false">About us</button>
+<button type="button" data-panel="faq-panel" aria-expanded="false">New here? FAQ</button>
+</div>
+<section id="about-panel" class="info-panel" hidden>
 <p>Sacramento Brick Builders (SacBB) is a community of LEGO&reg; enthusiasts across the greater Sacramento region. We gather to build, trade pieces, showcase creations, and share our passion for the brick.</p>
 <p>First-time builders to experienced MOC creators &mdash; everyone is welcome. Come get inspired, meet fellow fans, or join us at a public display.</p>
-</details>
-
+</section>
+<section id="faq-panel" class="info-panel faq" hidden>
+<h4>Who can come to a meeting?</h4>
+<p>Everyone &mdash; SacBB is for all ages, from first-time builders to experienced MOC creators. Meetings are free and membership isn't required to attend, so just show up and sign in when you arrive.</p>
+<h4>When and where do you meet?</h4>
+<p>Generally the 3rd Saturday of the month at 11am at Rancho Cordova Library, for about an hour. Occasionally we use a different Sacramento-area library or time slot, so check the calendar below for the next meeting.</p>
+<h4>What happens at a meeting?</h4>
+<p>Show-and-tell first: builds for the month's two challenge themes (past themes include Camping &amp; Aliens, Pirates &amp; Mechs, Castle &amp; Technic), plus anything else you're building. Then club updates, planning for upcoming displays and events, picking next month's challenge themes, and a hands-on build activity to finish. We also have quarterly LEGO swaps and quarterly member socials. You're welcome to come early to help set up, build, and socialize.</p>
+<h4>What should I bring?</h4>
+<p>A build for one of the month's challenge themes or any creation you want to show off &mdash; MOCs and sets both welcome, serious or silly. Plenty of people bring nothing their first time and just watch.</p>
+<h4>What about membership?</h4>
+<p>Meetings are free; annual membership (individual or family) is for folks who want to support the club and get more involved. Benefits include free access to events and display opportunities, quarterly member socials, prize eligibility, and member-only Discord channels. <a href="https://docs.google.com/forms/d/e/1FAIpQLSdSZgpbkPZAqzH9MhtCI-MGHGz9I9l1Y4DGIWnEmdS_9ohCWw/viewform" target="_blank" rel="noopener">Apply for membership &rarr;</a></p>
+<h4>Can I display or volunteer at events?</h4>
+<p>Yes &mdash; members display their creations and help staff our tables at libraries, shows, and community events. Come to a meeting and talk to us about getting involved.</p>
+</section>
 <div class="cols">
 <div id="latest">
 <h2>Latest from the club</h2>
@@ -169,6 +200,10 @@ src="https://calendar.google.com/calendar/embed?src=dffdcadceb65a8248bf32960ee8d
 <div class="panel join">
 <p class="label">Join the club</p>
 <a class="btn wide" href="https://docs.google.com/forms/d/e/1FAIpQLSdSZgpbkPZAqzH9MhtCI-MGHGz9I9l1Y4DGIWnEmdS_9ohCWw/viewform" target="_blank" rel="noopener">Apply for membership &rarr;</a>
+</div>
+<div class="panel recognized">
+<a href="https://fancolab.lego.com/communities/535-sacramento-brick-builders-sacbb/" target="_blank" rel="noopener"><img src="recognized-badge.png" width="300" height="600" alt="Recognized LEGO Fan Community — LEGO Fan CoLab badge"></a>
+<p>SacBB is a recognized LEGO&reg; Fan Community.<br><a href="https://fancolab.lego.com/communities/535-sacramento-brick-builders-sacbb/" target="_blank" rel="noopener">See our Fan CoLab page &rarr;</a></p>
 </div>
 <div class="panel connect">
 <p class="label" id="follow">Follow along</p>
@@ -206,7 +241,7 @@ src="https://calendar.google.com/calendar/embed?src=dffdcadceb65a8248bf32960ee8d
 <section class="sec alt" id="join"><div class="wrap">
 <h2>Get Involved</h2>
 <div class="joinrow">
-<a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLSdSZgpbkPZAqzH9MhtCI-MGHGz9I9l1Y4DGIWnEmdS_9ohCWw/viewform" target="_blank" rel="noopener"><h3>Membership</h3><p>Apply to join — first-time builders to MOC creators welcome.</p><b class="btn">Apply →</b></a>
+<a class="card" href="https://docs.google.com/forms/d/e/1FAIpQLSdSZgpbkPZAqzH9MhtCI-MGHGz9I9l1Y4DGIWnEmdS_9ohCWw/viewform" target="_blank" rel="noopener"><h3>Membership</h3><p>Apply to join — meetings are free and all ages are welcome.</p><b class="btn">Apply →</b></a>
 <div class="card"><h3>Newsletter</h3><p>Club news, event reminders, build highlights &mdash; one or two emails a month.</p><form class="newsform" action="https://sacbb.us12.list-manage.com/subscribe/post?u=29e37ced4d43306c2affa55ca&amp;id=66c1bf5ea8&amp;f_id=0059c2e1f0" method="post" target="_blank"><label class="sr-only" for="news-email-card">Email address</label><input id="news-email-card" type="email" name="EMAIL" placeholder="Email address" autocomplete="email" required /><div class="hp" aria-hidden="true"><input type="text" name="b_29e37ced4d43306c2affa55ca_66c1bf5ea8" tabindex="-1" value="" autocomplete="off" /></div><button class="btn" type="submit" name="subscribe">Subscribe</button></form><a class="sub" href="https://us12.campaign-archive.com/home/?u=29e37ced4d43306c2affa55ca&amp;id=66c1bf5ea8" target="_blank" rel="noopener">View past issues &rarr;</a></div>
 <a class="card" href="https://drive.google.com/file/d/1EZVvVbn419-aH-NBT1vldkrhHk2D6Z4_/view?usp=drive_link" target="_blank" rel="noopener"><h3>Bylaws</h3><p>How we operate, vote, and treat each other.</p><b>Read →</b></a>
 </div>
@@ -254,6 +289,17 @@ fetch(FEED, {signal: AbortSignal.timeout(8000)})
     `<div class="fallback"><h3 class="bebas">See what we're building</h3>
      <p>Our latest builds, meetups, and displays are on Instagram.</p>
      <p><a class="btn" href="https://www.instagram.com/sac_bb/" target="_blank" rel="noopener">Follow @sac_bb</a></p></div>`;
+});
+</script>
+<script>
+document.querySelectorAll('.info-links button').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var panel = document.getElementById(btn.dataset.panel);
+    var open = panel.hidden;
+    document.querySelectorAll('.info-panel').forEach(function(p){ p.hidden = true; });
+    document.querySelectorAll('.info-links button').forEach(function(b){ b.setAttribute('aria-expanded','false'); });
+    if (open) { panel.hidden = false; btn.setAttribute('aria-expanded','true'); }
+  });
 });
 </script>
 </body>
